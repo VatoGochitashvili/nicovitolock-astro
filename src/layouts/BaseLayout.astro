@@ -246,5 +246,18 @@ const schemaBlocks = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
         window.addEventListener('beforeprint', revealAll);
       })();
     </script>
+    <!-- Little twinkling stars around every call button (decorative). -->
+    <script is:inline>
+      (function () {
+        var star = '<svg viewBox="0 0 24 24"><path d="M12 0C12.8 6.6 17.4 11.2 24 12 17.4 12.8 12.8 17.4 12 24 11.2 17.4 6.6 12.8 0 12 6.6 11.2 11.2 6.6 12 0Z"/></svg>';
+        document.querySelectorAll('a.btn[href^="tel:"]').forEach(function (b) {
+          var w = document.createElement('span');
+          w.className = 'call-sparkles';
+          w.setAttribute('aria-hidden', 'true');
+          w.innerHTML = '<i class="cs cs-1">' + star + '</i><i class="cs cs-2">' + star + '</i><i class="cs cs-3">' + star + '</i><i class="cs cs-4">' + star + '</i>';
+          b.appendChild(w);
+        });
+      })();
+    </script>
   </body>
 </html>
