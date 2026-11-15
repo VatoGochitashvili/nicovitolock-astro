@@ -810,3 +810,55 @@ details[open] > summary { background: rgb(242 174 57 / 0.05); }
 @media (min-width: 1024px) {
   section:has(> .hero-card) > .container-x { padding-right: calc(1.25rem + 23rem); }
 }
+
+/* ── Call buttons: every button-style tel: link pulses, shines and rings.
+   One rule covers the header, heroes, bands, sidebars and the mobile bar.
+   ::before = expanding ring around the button, ::after = a light streak that
+   sweeps across it (kept under the label by isolation + z-index:-1), and the
+   phone icon gives a short "ringing" shake. All still under reduced motion. */
+a.btn[href^="tel:"] {
+  --call-ring: 242 174 57;
+  position: relative;
+  isolation: isolate;
+}
+a.btn-navy[href^="tel:"] { --call-ring: 34 65 79; }
+a.btn[href^="tel:"]::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -2;
+  pointer-events: none;
+  animation: call-ring 1.8s cubic-bezier(.2,.7,.3,1) infinite;
+}
+a.btn[href^="tel:"]::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.6) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  animation: call-shine 3.2s ease-in-out infinite;
+}
+a.btn[href^="tel:"] > svg:first-child {
+  transform-origin: 50% 60%;
+  animation: call-shake 3.2s ease-in-out infinite;
+}
+@keyframes call-ring {
+  0%   { box-shadow: 0 0 0 0 rgb(var(--call-ring) / 0.75), 0 0 0 0 rgb(var(--call-ring) / 0.45); }
+  70%  { box-shadow: 0 0 0 12px rgb(var(--call-ring) / 0), 0 0 0 22px rgb(var(--call-ring) / 0); }
+  100% { box-shadow: 0 0 0 12px rgb(var(--call-ring) / 0), 0 0 0 22px rgb(var(--call-ring) / 0); }
+}
+@keyframes call-shine {
+  0%, 45%  { background-position: 160% 0; }
+  80%, 100% { background-position: -60% 0; }
+}
+@keyframes call-shake {
+  0%, 52%, 72%, 100% { transform: rotate(0); }
+  55% { transform: rotate(-16deg); }
+  58% { transform: rotate(14deg); }
+  61% { transform: rotate(-12deg); }
+  64% { transform: rotate(10deg); }
+  67% { transform: rotate(-6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.btn[href^="tel:"]::before,
+  a.btn[href^="tel:"]::after,
+  a.btn[href^="tel:"] > svg:first-child { animation: none; }
+  a.btn[href^="tel:"]::before { box-shadow: 0 0 0 3px rgb(var(--call-ring) / 0.35); }
+}
