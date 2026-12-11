@@ -340,6 +340,46 @@ export const workPhotos: WorkPhoto[] = [
     services: ['car-key-replacement'],
     orientation: 'portrait',
   },
+  // Added 2026-12-10 from the Google Business Profile photos.
+  {
+    slug: 'ford-remote-head-keys',
+    alt: 'Two Ford remote head keys held in front of the Ford badge on a dark blue car',
+    caption: 'Ford remote head keys cut and programmed',
+    services: ['car-key-replacement', 'key-fob-and-remote-programming'],
+    makes: ['ford'],
+    orientation: 'portrait',
+  },
+  {
+    slug: 'ford-flip-keys-new-and-old',
+    alt: 'A new Ford flip key and the customer’s original Ford flip key held in an open hand on the sidewalk',
+    caption: 'New Ford flip key next to the original',
+    services: ['car-key-replacement', 'key-fob-and-remote-programming'],
+    makes: ['ford'],
+    orientation: 'portrait',
+  },
+  {
+    slug: 'gmc-flip-key-grille',
+    alt: 'A new GMC flip key held in front of the red GMC badge on a black grille',
+    caption: 'GMC flip key made at the truck',
+    services: ['car-key-replacement', 'key-fob-and-remote-programming'],
+    makes: ['gmc'],
+    orientation: 'portrait',
+  },
+  {
+    slug: 'ram-smart-key-steering-wheel',
+    alt: 'A RAM smart key held up in the driver’s seat at night, with the RAM badge on the steering wheel behind it',
+    caption: 'RAM smart key programmed at night',
+    services: ['key-fob-and-remote-programming', 'car-key-replacement'],
+    makes: ['ram'],
+    orientation: 'portrait',
+  },
+  {
+    slug: 'ignition-cylinder-removed-van',
+    alt: 'A gloved hand holding an ignition lock cylinder just pulled from the steering column of a work van, the key still in it',
+    caption: 'Ignition cylinder pulled from a work van',
+    services: ['car-key-replacement'],
+    orientation: 'portrait',
+  },
   // ---------------------------- residential ---------------------------
   {
     slug: 'brass-rim-lock-wood-door',
@@ -425,6 +465,13 @@ export const workPhotos: WorkPhoto[] = [
     alt: 'Locksmith working on the lock of a glass lobby door in an apartment building, tool bags open on the tiled floor',
     caption: 'Lobby door lock job in an apartment building',
     services: ['lock-replacement-and-repair', 'commercial-locksmith'],
+    orientation: 'portrait',
+  },
+  {
+    slug: 'lever-lockset-interior-door',
+    alt: 'A brushed-steel lever lockset on the edge of a wood interior door, with a brass key in the outside lever',
+    caption: 'Lever lockset on an interior door',
+    services: ['lock-replacement-and-repair'],
     orientation: 'portrait',
   },
   // ---------------------------- commercial ----------------------------
@@ -521,6 +568,27 @@ export const workPhotos: WorkPhoto[] = [
     services: ['commercial-locksmith'],
     orientation: 'portrait',
   },
+  {
+    slug: 'storefront-glass-door-deadlock',
+    alt: 'Keys in both cylinders of a deadlock on the aluminium stile of a glass storefront door, tool bag on the mat below',
+    caption: 'Storefront glass door deadlock, keyed both sides',
+    services: ['commercial-locksmith', 'storefront-lock-repair'],
+    orientation: 'portrait',
+  },
+  {
+    slug: 'exit-device-wood-door',
+    alt: 'A steel push-bar exit device on a wooden door in a building with painted block walls',
+    caption: 'Exit device on a wooden door',
+    services: ['commercial-locksmith', 'panic-bar-installation'],
+    orientation: 'portrait',
+  },
+  {
+    slug: 'office-door-lever-trim-install',
+    alt: 'Lever trim on the narrow stile of an aluminium office door, taped in place mid-install',
+    caption: 'Lever trim going onto an office door',
+    services: ['commercial-locksmith', 'lock-replacement-and-repair'],
+    orientation: 'portrait',
+  },
 ];
 
 // ------------------------- licensed stock -------------------------
@@ -613,6 +681,8 @@ const NON_STANDARD_DIMS: Record<string, [number, number]> = {
   'mortise-lock-wood-frame': [1200, 1830],
   'storefront-door-closer': [1200, 1722],
   'mortise-lock-metal-door-install': [1200, 2134],
+  'ignition-cylinder-removed-van': [1200, 2133],
+  'ford-flip-keys-new-and-old': [1200, 2133],
   'jimmy-proof-deadbolt-cream-door': [1200, 2133],
 };
 export const photoDims = (slug: string): [number, number] => NON_STANDARD_DIMS[slug] ?? [1200, 1600];
